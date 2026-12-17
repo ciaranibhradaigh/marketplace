@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>meowrketplace admin</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+<h1>edit cat: <span th:text="${product.name}">Cat</span></h1>
+
+<div class="admin-actions">
+    <form action="/admin/update" method="post">
+        <input type="hidden" name="ID" th:value="${product.ID}">
+
+        <label>Name:</label>
+        <input type="text" name="name" th:value="${product.name}" required>
+        <br>
+
+        <label>Price:</label>
+        <input type="number" name="price" th:value="${product.price}" required>
+        <br>
+
+        <label>Age:</label>
+        <input type="number" name="age" th:value="${product.age}" required>
+        <br>
+
+        <label>Sex (M/F):</label>
+        <input type="text" name="sex" th:value="${product.sex}" maxlength="1" required>
+        <br>
+
+        <label>Image URL:</label>
+        <input type="text" name="imagePath" th:value="${product.imagePath}" required>
+        <br> <br> <br>
+
+        <button type="submit">save changes</button>
+        <a href="/admin" ><button type="button">cancel</button></a>
+    </form>
+</div>
+</body>
+</html>

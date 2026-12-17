@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>meowrketplace</title>
+</head>
+<nav class="navigation">
+    <a href="/"><i class="fas fa-sign-out-alt"></i> log out</a>
+    <a href="/home"><i class="fas fa-home"></i> home</a>
+    <a href="/home/cart"><i class="fas fa-shopping-cart"></i> your ca(r)t</a>
+</nav>
+<body>
+    <h1>order history</h1>
+
+    <table class="order-table">
+        <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Product</th>
+            <th>Description</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${ordersItems}">
+            <td th:text="${item.orderId}">Order ID</td>
+            <td th:text="${item.productName}">Product Name</td>
+            <td th:text="${item.description}">Product Description</td>
+            <td th:text="${item.quantity}">0</td>
+            <td th:text="'€' + ${item.price}">€0.00</td>
+            <td th:text="${item.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

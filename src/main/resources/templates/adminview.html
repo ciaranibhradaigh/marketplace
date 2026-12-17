@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>meowrketplace admin</title>
+</head>
+<body>
+<nav class="navigation">
+    <a href="/"><i class="fas fa-sign-out-alt"></i> log out</a>
+    <a href="/admin/orders"><i class="fas fa-clipboard-list"></i> all orders</a>
+</nav>
+
+<h1>meowrketplace admin</h1>
+
+<div class="admin-actions">
+    <h3><i class="fas fa-plus-circle"></i> Add New Cat</h3>
+    <form action="/admin/addproduct" method="post">
+        <input type="text" name="name" placeholder="name" required>
+        <input type="number" name="price" placeholder="price" required>
+        <input type="number" name="age" placeholder="age" required>
+        <input type="text" name="sex" placeholder="sex (M/F)" maxlength="1" required>
+        <input type="text" name="imagePath" placeholder="image url" required>
+        <button type="submit">Add to Catalogue</button>
+    </form>
+</div>
+
+<hr>
+
+<h2>all products</h2>
+<div class="product-grid">
+    <div class="product" th:each="p : ${products}" th:style="${p.hidden ? 'opacity: 0.5; border: 2px dashed gray;' : ''}">
+        <img th:src="${p.imagePath ?: '/default-cat.jpg'}" style="width:100px;">
+        <p><strong th:text="${p.name}">Name</strong></p>
+        <p th:text="'€' + ${p.price}">€0</p>
+        <p th:text="${p.age} + ' years | ' + ${p.sex}">Details</p>
+
+        <div class="admin-controls">
+            <a th:href="@{'/admin/edit/' + ${p.ID}}" class="edit-link">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+
+            <form action="/admin/hide" method="post" style="display:inline;">
+                <input type="hidden" name="productId" th:value="${p.ID}">
+                <button type="submit" th:class="${p.hidden ? 'show-btn' : 'hide-btn'}">
+                    <i th:class="${p.hidden ? 'fas fa-eye' : 'fas fa-eye-slash'}"></i>
+                    <span th:text="${p.hidden ? ' Show' : ' Hide'}"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>meowrketplace</title>
+</head>
+<body>
+<nav class="navigation">
+    <a href="/"><i class="fas fa-sign-out-alt"></i> log out</a>
+    <a href="/home"><i class="fas fa-home"></i> home</a>
+    <a href="/home/orders"><i class="fas fa-clipboard-list"></i> your orders</a>
+</nav>
+    <h1>your cart</h1>
+
+<table class="cart-table">
+    <thead>
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${cartItems}">
+        <td th:text="${item.name}">Product Name</td>
+        <td th:text="'€' + ${item.price}">€0.00</td>
+        <td>
+            <form action="/home/cart/update" method="post">
+            <input type="hidden" name="productId" th:value="${item.productId}">
+            <input type="number" name="quantity" th:value="${item.quantity}" min="0" onchange="this.form.submit()" style="width: 50px;">
+            </form>
+        </td>
+        <td th:text="'€' + ${item.subtotal}">€0.00</td>
+        <td>
+            <form action="/home/cart/remove" method="post">
+                <input type="hidden" name="productId" th:value="${item.productId}">
+                <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to remove this cat?')">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="cart-summary">
+    <h3>Total: €<span th:text="${grandTotal}">0.00</span></h3>
+
+    <form action="/home/cart/purchased" method="post">
+        <button type="submit">purchase</button>
+    </form>
+</div>
+</body>
+</html>
+
+

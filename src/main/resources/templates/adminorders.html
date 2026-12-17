@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>meowrketplace admin</title>
+</head>
+<nav class="navigation">
+    <a href="/"><i class="fas fa-sign-out-alt"></i> log out</a>
+    <a href="/admin"><i class="fas fa-home"></i> home</a>
+</nav>
+
+    <h1>all orders</h1>
+
+<table class="order-table">
+    <thead>
+    <tr>
+        <th>Order ID</th>
+        <th>Product</th>
+        <th>Details</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${ordersItems}">
+        <td th:text="${item.orderId}">ID</td>
+        <td th:text="${item.productName}">Product</td>
+        <td th:text="${item.description}">Description</td>
+        <td th:text="${item.quantity}">0</td>
+        <td th:text="'€' + ${item.price}">€0.00</td>
+        <td>
+            <form action="/admin/orders/updateStatus" method="post">
+                <input type="hidden" name="orderId" th:value="${item.orderId}">
+                <select name="new_status" onchange="this.form.submit()">
+                    <option value="received" th:selected="${item.status == 'received'}">received</option>
+                    <option value="shipped" th:selected="${item.status == 'shipped'}">shipped</option>
+                    <option value="delivered" th:selected="${item.status == 'delivered'}">delivered</option>
+                </select>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</html>

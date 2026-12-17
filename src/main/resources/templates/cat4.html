@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h1>Jerry</h1>
+<center>
+<img src="/cat4.jpg">
+
+<p>Age: 1 month</p>
+<p>Gender: Male</p>
+<p>Breed: Ginger Tabby</p>
+<p>Price: €60.00</p>
+
+
+<form action="/home/add-to-cart" method="post">
+    <input type="hidden" name="productId" value="4">
+    <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">
+    <br>
+    <button type="submit">add to cart</button></form>
+
+<a href="/home">
+    <button>return to catalogue</button>
+</a>
+
+</center>
+
+</body>
+</html>

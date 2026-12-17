@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h1>Tom</h1>
+<center>
+<img src="/cat1.jpg">
+
+<p>Age: 2 weeks</p>
+<p>Gender: Male</p>
+<p>Breed: Brown Tabby</p>
+<p>Price: €15.00</p>
+
+
+<form action="/home/add-to-cart" method="post">
+    <input type="hidden" name="productId" value="1">
+    <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">
+    <br>
+    <button type="submit">add to cart</button>
+</form>
+
+<a href="/home">
+    <button>return to catalogue</button>
+</a>
+
+</center>
+
+</body>
+</html>

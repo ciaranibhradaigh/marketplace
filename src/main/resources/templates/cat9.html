@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h1>Svetlana</h1>
+<center>
+<img src="/cat9.jpg">
+
+<p>Age: 3 years</p>
+<p>Gender: Female</p>
+<p>Breed: Ashera</p>
+<p>Price: €200,500.00</p>
+
+
+<form action="/home/add-to-cart" method="post">
+    <input type="hidden" name="productId" value="9">
+    <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">
+    <br>
+    <button type="submit">add to cart</button></form>
+
+<a href="/home">
+    <button>return to catalogue</button>
+</a>
+</center>
+
+</body>
+</html>

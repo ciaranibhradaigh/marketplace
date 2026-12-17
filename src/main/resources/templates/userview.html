@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>meowrketplace</title>
+</head>
+
+<nav class="navigation">
+    <a href="/"><i class="fas fa-sign-out-alt"></i> log out</a>
+    <a href="/home/cart"><i class="fas fa-shopping-cart"></i> your ca(r)t</a>
+    <a href="/home/orders"><i class="fas fa-clipboard-list"></i> your orders</a>
+</nav>
+
+<body>
+<h1>meowrketplace</h1>
+<h2>the full CATalogue</h2>
+
+<div class="product-grid">
+    <div class="product" th:each="p : ${products}" th:if="${!p.hidden}">
+        <img th:src="${p.imagePath ?: '/default-cat.jpg'}" alt="Cat Image">
+
+        <p th:text="${p.name}">Cat Name</p>
+        <p th:text="'€' + ${p.price}">€0.00</p>
+
+        <form action="/home/add-to-cart" method="post">
+            <input type="hidden" name="productId" th:value="${p.ID}">
+            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">
+            <br>
+            <button type="submit">add to cart</button>
+        </form>
+
+        <a th:href="@{'/home/cat/' + ${p.ID}}">
+            <button type="button">view details</button>
+        </a>
+    </div>
+</div>
+
+<!--<div class="product-grid">-->
+<!--    <div class="product">-->
+<!--        <img src="/cat1.jpg">-->
+<!--        <p>Tom</p>-->
+<!--        <p>€15.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="1">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/1">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat2.jpg">-->
+<!--        <p>Oreo</p>-->
+<!--        <p>€30.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="2">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br> <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/2">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat3.jpg">-->
+<!--        <p>Itchy</p>-->
+<!--        <p>€5.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="3">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/3">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat4.jpg">-->
+<!--        <p>Jerry</p>-->
+<!--        <p>€60.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="4">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/4">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat5.jpg">-->
+<!--        <p>Ruff</p>-->
+<!--        <p>€10.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="5">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/5">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat6.jpg">-->
+<!--        <p>Enya</p>-->
+<!--        <p>€2,500.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="6">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/6">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat7.jpg">-->
+<!--        <p>Benson</p>-->
+<!--        <p>€899.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="7">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/7">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat8.jpg">-->
+<!--        <p>Baldy</p>-->
+<!--        <p>€3,500.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="8">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/8">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat9.jpg">-->
+<!--        <p>Svetlana</p>-->
+<!--        <p>€200,500.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="9">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/9">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--    <div class="product">-->
+<!--        <img src="/cat10.jpg">-->
+<!--        <p>Meow</p>-->
+<!--        <p>€39,999.00</p>-->
+<!--        <form action="/home/add-to-cart" method="post">-->
+<!--            <input type="hidden" name="productId" value="10">-->
+<!--            <input type="number" name="quantity" value="1" min="1" style="width: 40px; margin-bottom: 10px;">-->
+<!--            <br>-->
+<!--            <button type="submit">add to cart</button>-->
+<!--        </form>-->
+<!--        <a href="/home/cat/10">-->
+<!--            <button type="button">view details</button>-->
+<!--        </a>-->
+<!--    </div>-->
+
+<!--</div>-->
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>meowrketplace</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+
+<body>
+
+    <h1>meowrketplace</h1>
+    <center>
+    <form action="/register" method="post">
+
+        <label>username:</label>
+        <input type="text" name="username"><br><br>
+
+        <label>password:</label>
+        <input type="password" name="password"><br><br>
+        <label>confirm password:</label>
+        <input type="password" name="confirm_password"><br><br>
+
+        <label>admin?</label>
+        <input type="checkbox" name="admin" value="true"><br><br>
+
+        <button type="submit">create account</button>
+
+    </form>
+    </center>
+
+</body>
+</html>
